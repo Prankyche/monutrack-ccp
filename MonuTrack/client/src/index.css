@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(35, 35%, 95%);
+  --foreground: hsl(20, 20%, 15%);
+  --card: hsl(35, 25%, 92%);
+  --card-foreground: hsl(20, 20%, 15%);
+  --popover: hsl(35, 25%, 92%);
+  --popover-foreground: hsl(20, 20%, 15%);
+  --primary: hsl(25, 45%, 35%);
+  --primary-foreground: hsl(35, 35%, 95%);
+  --secondary: hsl(30, 25%, 75%);
+  --secondary-foreground: hsl(20, 20%, 25%);
+  --muted: hsl(30, 20%, 85%);
+  --muted-foreground: hsl(20, 10%, 45%);
+  --accent: hsl(40, 55%, 65%);
+  --accent-foreground: hsl(20, 20%, 15%);
+  --destructive: hsl(0, 65%, 50%);
+  --destructive-foreground: hsl(35, 35%, 95%);
+  --border: hsl(30, 15%, 80%);
+  --input: hsl(30, 15%, 80%);
+  --ring: hsl(25, 45%, 35%);
+  --chart-1: hsl(25, 45%, 35%);
+  --chart-2: hsl(40, 55%, 65%);
+  --chart-3: hsl(30, 25%, 75%);
+  --chart-4: hsl(20, 20%, 15%);
+  --chart-5: hsl(35, 35%, 95%);
+  --sidebar: hsl(35, 25%, 92%);
+  --sidebar-foreground: hsl(20, 20%, 15%);
+  --sidebar-primary: hsl(25, 45%, 35%);
+  --sidebar-primary-foreground: hsl(35, 35%, 95%);
+  --sidebar-accent: hsl(40, 55%, 65%);
+  --sidebar-accent-foreground: hsl(20, 20%, 15%);
+  --sidebar-border: hsl(30, 15%, 80%);
+  --sidebar-ring: hsl(25, 45%, 35%);
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 8px;
+  --shadow-2xs: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00), 0px 1px 2px -1px hsl(25, 45%, 35% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00), 0px 1px 2px -1px hsl(25, 45%, 35% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00), 0px 2px 4px -1px hsl(25, 45%, 35% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00), 0px 4px 6px -1px hsl(25, 45%, 35% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00), 0px 8px 10px -1px hsl(25, 45%, 35% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(20, 20%, 8%);
+  --foreground: hsl(35, 35%, 85%);
+  --card: hsl(20, 15%, 12%);
+  --card-foreground: hsl(35, 35%, 85%);
+  --popover: hsl(20, 20%, 8%);
+  --popover-foreground: hsl(35, 35%, 85%);
+  --primary: hsl(25, 45%, 45%);
+  --primary-foreground: hsl(35, 35%, 95%);
+  --secondary: hsl(30, 15%, 25%);
+  --secondary-foreground: hsl(35, 35%, 85%);
+  --muted: hsl(20, 15%, 18%);
+  --muted-foreground: hsl(30, 15%, 55%);
+  --accent: hsl(40, 45%, 35%);
+  --accent-foreground: hsl(35, 35%, 85%);
+  --destructive: hsl(0, 65%, 50%);
+  --destructive-foreground: hsl(35, 35%, 95%);
+  --border: hsl(20, 15%, 20%);
+  --input: hsl(20, 15%, 20%);
+  --ring: hsl(25, 45%, 45%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Custom styles for the monument app */
+.app-container {
+  max-width: 400px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.floating-tab-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 24px;
+  padding: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  z-index: 50;
+  width: calc(100% - 40px);
+  max-width: 360px;
+}
+
+.upload-zone {
+  border: 2px dashed hsl(var(--border));
+  border-radius: 12px;
+  padding: 32px 16px;
+  text-align: center;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.upload-zone:hover {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--muted));
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-under-review {
+  background: hsl(45, 85%, 85%);
+  color: hsl(45, 85%, 25%);
+}
+
+.status-in-progress {
+  background: hsl(200, 85%, 85%);
+  color: hsl(200, 85%, 25%);
+}
+
+.status-completed {
+  background: hsl(120, 60%, 85%);
+  color: hsl(120, 60%, 25%);
+}
+
+.status-rejected {
+  background: hsl(0, 85%, 85%);
+  color: hsl(0, 85%, 25%);
+}
